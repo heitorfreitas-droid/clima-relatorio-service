@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: clima-relatorios-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/clima}
+    username: ${DB_USER:clima_app}
+    password: ${DB_PASSWORD:clima_dev}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    create-schemas: true
+    schemas: relatorios
+    default-schema: relatorios
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: ${SERVER_PORT:8088}
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:dev-only-secret-change-this-key-to-at-least-32-bytes}
+  # Fontes dos relatórios: cada dado é lido pela API do serviço dono dele, repassando o JWT do usuário.
+  fontes:
+    cadastro-url: ${CADASTRO_SERVICE_URL:http://localhost:8082}
+    estacoes-url: ${ESTACOES_SERVICE_URL:http://localhost:8083}
+    tecnicos-url: ${TECNICOS_SERVICE_URL:http://localhost:8084}
+    solicitacoes-url: ${SOLICITACOES_SERVICE_URL:http://localhost:8086}
+    reservas-url: ${RESERVAS_SERVICE_URL:http://localhost:8087}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
